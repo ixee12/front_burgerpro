@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BURGER PRO — Вкусно и быстро</title>
+
+    <!-- шрифты -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- внешние стили -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- шапка  -->
+    <header class="header" id="header">
+        <a href="#" class="logo" aria-label="На главную">
+            <div class="logo-icon"><i class="fa-solid fa-burger"></i></div>
+            <div class="logo-text">BURGER <span>PRO</span></div>
+        </a>
+        <button class="cart-btn" id="cartToggle" aria-label="Открыть корзину">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+    </header>
+
+    <!-- ===== Герой ===== -->
+    <section class="hero" aria-label="Приветственный баннер">
+        <div class="hero-blob"></div>
+        <div class="hero-blob"></div>
+        <div class="hero-blob"></div>
+        <div class="hero-content">
+            <div class="hero-tag"><i class="fa-solid fa-bolt"></i>&ensp;Доставка за 30 минут</div>
+            <h1 class="hero-title">В бургерах.<br>мы.<br><em>ПРОФИ.</em></h1>
+            <p class="hero-desc">Свежие бургеры, хрустящая картошка и ледяные напитки — заказывай и получай быстрее, чем додумаешься</p>
+            <a href="#menu" class="hero-cta"><i class="fa-solid fa-utensils"></i> Смотреть меню</a>
+            <div class="stats">
+                <div class="stat"><div class="stat-value">30 мин</div><div class="stat-label">Средняя доставка</div></div>
+                <div class="stat"><div class="stat-value">8+</div><div class="stat-label">Позиций в меню</div></div>
+                <div class="stat"><div class="stat-value">4.9</div><div class="stat-label">Рейтинг</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Меню ===== -->
+    <main>
+        <section class="menu-section" id="menu" aria-label="Меню ресторана">
+            <h2 class="section-title">Наше меню</h2>
+            <p class="section-subtitle">Выбирай любимые блюда и собирай заказ</p>
+
+            <nav class="filters" id="filters" aria-label="Фильтры по категориям">
+                <!-- Фильтры строятся через JavaScript -->
+            </nav>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Карточки рендерятся через JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Подвал ===== -->
+    <footer class="footer">
+        <div class="footer-brand">BURGER <span>PRO</span></div>
+        <p>2026. Все права защищены. Доставка работает ежедневно с 10:00 до 23:00.</p>
+        <div class="footer-contacts">
+            <a href="tel:+78001234567"><i class="fa-solid fa-phone"></i> 8 800 123-67-67</a>
+            <a href="#"><i class="fa-brands fa-telegram"></i> Telegram</a>
+            <a href="#"><i class="fa-brands fa-vk"></i> ВКонтакте</a>
+        </div>
+    </footer>
+
+    <!-- ===== Корзина ===== -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+    <aside class="cart-sidebar" id="cartSidebar" aria-label="Корзина заказов">
+        <div class="cart-header">
+            <h2><i class="fa-solid fa-bag-shopping"></i> Корзина</h2>
+            <button class="cart-close" id="cartClose" aria-label="Закрыть корзину"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cartBody"></div>
+        <div class="order-form" id="orderForm">
+            <button class="form-back" id="formBack"><i class="fa-solid fa-arrow-left"></i> Назад к корзине</button>
+            <div class="form-group"><label for="fname">Ваше имя</label><input type="text" id="fname" placeholder="Иван Иванов" required></div>
+            <div class="form-group"><label for="fphone">Телефон</label><input type="tel" id="fphone" placeholder="+7 (999) 123-45-67" required></div>
+            <div class="form-group"><label for="faddress">Адрес доставки</label><input type="text" id="faddress" placeholder="ул. Пушкина, д. 10, кв. 5" required></div>
+            <div class="form-group"><label for="fcomment">Комментарий к заказу</label><textarea id="fcomment" placeholder="Домофон не работает, позвоните..."></textarea></div>
+            <button class="form-submit" id="formSubmit"><i class="fa-solid fa-paper-plane"></i>&ensp;Оформить заказ</button>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total"><span class="cart-total-label">Итого:</span><span class="cart-total-value" id="cartTotal"><small>₽</small> 0</span></div>
+            <button class="checkout-btn" id="checkoutBtn" disabled>Оформить заказ</button>
+        </div>
+    </aside>
+
+    <!-- ===== Модалка ===== -->
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-icon"><i class="fa-solid fa-check"></i></div>
+            <h3>Заказ оформлен</h3>
+            <p>Мы приняли ваш заказ и скоро свяжемся с вами</p>
+            <div class="modal-order-details" id="modalDetails"></div>
+            <button class="modal-close-btn" id="modalClose">Отлично</button>
+        </div>
+    </div>
+
+    <!-- ===== Контейнер для тостов ===== -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- Подключаем JavaScript (defer — чтобы выполнялся после загрузки HTML) -->
+    <script src="js/app.js" defer></script>
+</body>
+</html>
